@@ -19,7 +19,8 @@ var MAX_BYTES = 15 * 1024 * 1024;
 var STATUSES = ['New', 'Called', 'Quoted', 'Won', 'Lost'];
 // Pieces comes from the form. Sample cost and Price per piece are filled in by the team; Bulk total is a formula.
 var HEADERS = ['Time', 'Name', 'City', 'Mobile', 'Email', 'Fabric source', 'Fabric material', 'Quote for', 'Pieces', 'Timeline', 'Status',
-               'Sample cost (INR)', 'Price per piece (INR)', 'Bulk total (INR)', 'Client mailed', 'Photos', 'Page', 'Measurements'];
+               'Sample cost (INR)', 'Price per piece (INR)', 'Bulk total (INR)', 'Client mailed', 'Photos', 'Page', 'Measurements',
+               'Address line 1', 'Address line 2', 'State', 'PIN code'];
 
 // Brand colours for emails
 var C = { clay: '#c1552a', ink: '#1c1a16', muted: '#6b665b', paper: '#f4efe4', line: '#e6dfcf', indigo: '#33456e' };
@@ -61,7 +62,8 @@ function doPost(e) {
   d.quote_for = d.quote_for || 'Bulk order price';
   d.quantity = d.quote_for === 'Sample cost' ? '' : Math.max(25, parseInt(d.quantity, 10) || 25);
   sh.appendRow([new Date(d.time), d.name, d.city, "'" + d.mobile, d.email || '', d.fabric_source,
-                d.fabric_material, d.quote_for, d.quantity, d.timeline, 'New', '', '', '', mailed, photos, d.page, d.measurements || '']);
+                d.fabric_material, d.quote_for, d.quantity, d.timeline, 'New', '', '', '', mailed, photos, d.page, d.measurements || '',
+                d.address1 || '', d.address2 || '', d.state || '', "'" + (d.pincode || '')]);
   // Bulk total = Pieces x Price per piece (shows once the team enters the price)
   var qc = HEADERS.indexOf('Pieces') + 1, pc = HEADERS.indexOf('Price per piece (INR)') + 1, tc = HEADERS.indexOf('Bulk total (INR)') + 1;
   sh.getRange(sh.getLastRow(), tc).setFormulaR1C1('=IF(AND(RC[' + (qc - tc) + ']<>"",RC[' + (pc - tc) + ']<>""),RC[' + (qc - tc) + ']*RC[' + (pc - tc) + '],"")');
@@ -81,6 +83,10 @@ function saveUploads_(d) {
 /* ---------- email helpers ---------- */
 function esc_(s) {
   return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+}
+
+function addr_(d) {
+  return [d.address1, d.address2, d.city, [d.state, d.pincode].filter(String).join(' ')].filter(function (x) { return x && String(x).trim(); }).join(', ');
 }
 
 function row_(label, value) {
@@ -142,7 +148,7 @@ function sendClientMail_(d) {
     '<tr><td style="padding:20px 32px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + C.paper + ';border-radius:10px"><tr><td style="padding:6px 20px 12px">' +
       '<div style="' + FONT + 'padding:12px 0 2px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:' + C.muted + ';font-weight:bold">Your enquiry</div>' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
-        row_('City', esc_(d.city)) + row_('Mobile', esc_(d.mobile)) + row_('Fabric', fabric) + row_('Quote for', esc_(d.quote_for)) + row_('Pieces', esc_(d.quantity)) + row_('Measurements', esc_(d.measurements || '-')) + row_('Timeline', esc_(d.timeline)) +
+        row_('Deliver to', esc_(addr_(d))) + row_('Mobile', esc_(d.mobile)) + row_('Fabric', fabric) + row_('Quote for', esc_(d.quote_for)) + row_('Pieces', esc_(d.quantity)) + row_('Measurements', esc_(d.measurements || '-')) + row_('Timeline', esc_(d.timeline)) +
         row_('Reference photos', linksHtml_(d, d.files && d.files.length ? 'x' : '') ? 'Received' : '') +
       '</table></td></tr></table></td></tr>' +
     '<tr><td style="padding:22px 32px 4px"><div style="' + FONT + 'margin-bottom:14px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:' + C.muted + ';font-weight:bold">What happens next</div>' +
@@ -178,6 +184,7 @@ function sendTeamMail_(d, uploadUrl, mailed, sheetUrl) {
       row_('Mobile', '<a href="tel:' + esc_(d.mobile) + '" style="color:' + C.clay + ';text-decoration:none">' + esc_(d.mobile) + '</a>') +
       row_('Email', d.email ? '<a href="mailto:' + esc_(d.email) + '" style="color:' + C.clay + ';text-decoration:none">' + esc_(d.email) + '</a>' : '') +
       row_('City', esc_(d.city)) +
+      row_('Delivery address', esc_(addr_(d))) +
       row_('Fabric', esc_(d.fabric_source)) +
       row_('Fabric material', esc_(d.fabric_material)) +
       row_('Quote for', esc_(d.quote_for)) +
