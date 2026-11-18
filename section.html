@@ -1,0 +1,262 @@
+
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#222;color:#eee}
+  .bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:.8rem 1rem;background:#111;border-bottom:1px solid #333}
+  .bar p{margin:0;font-size:.85rem;opacity:.8}
+  .bar button{background:#c1552a;color:#fff;border:0;border-radius:.4rem;padding:.65rem 1.1rem;font-weight:600;cursor:pointer;font-size:.9rem}
+  .bar button:hover{background:#a8451f}
+  .preview{background:#fff;color:#111}
+  details{margin:1rem;background:#111;border:1px solid #333;border-radius:.5rem}
+  summary{padding:.8rem 1rem;cursor:pointer;font-weight:600}
+  textarea{width:100%;min-height:320px;background:#000;color:#9fe;border:0;padding:1rem;font:12px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+</style>
+</head>
+
+
+<div class="bar">
+  <p>Previews below are exactly what will appear on anubhavngo.in. Paste each copied code into its own WordPress <b>Custom HTML</b> block.</p>
+  <span>
+    <button id="copyBtn" type="button" data-label="Copy section code" data-target="snippet">Copy section code</button>
+    <button id="copyFaqBtn" type="button" data-label="Copy FAQ code" data-target="faqSnippet">Copy FAQ code</button>
+  </span>
+</div>
+
+<!-- ============================================================
+     SNIPPET START (everything inside this template is copied)
+     ============================================================ -->
+<template id="snippet">
+<!-- Project Hunar section | paste into anubhavngo.in (WordPress: Custom HTML block) -->
+<style>
+.ph-sec{--ph-ink:#0b0a08;--ph-paper:#f4efe4;--ph-clay:#c1552a;--ph-gold:#c79a3c;--ph-indigo:#33456e;
+  font-family:inherit;background:var(--ph-paper);color:var(--ph-ink);padding:clamp(2.5rem,6vw,5rem) 1.25rem;box-sizing:border-box}
+.ph-sec *,.ph-sec *::before,.ph-sec *::after{box-sizing:border-box}
+.ph-wrap{max-width:1150px;margin:0 auto}
+.ph-eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ph-clay);margin:0 0 .6rem}
+.ph-sec h2{margin:0 0 .8rem;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;color:var(--ph-ink)}
+.ph-lead{max-width:680px;margin:0 0 2rem;font-size:1.05rem;line-height:1.65;opacity:.85}
+.ph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0 0 2rem}
+.ph-card{display:block;position:relative;border-radius:.9rem;overflow:hidden;background:#fff;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:transform .25s,box-shadow .25s}
+.ph-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.ph-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;margin:0}
+.ph-card span{display:block;padding:.7rem .9rem;font-size:.85rem;font-weight:600;text-align:center}
+.ph-stats{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin:0 0 1.8rem;padding:0;list-style:none;font-size:.95rem}
+.ph-stats li{padding-left:1.1rem;position:relative}
+.ph-stats li::before{content:"";position:absolute;left:0;top:.55em;width:.5rem;height:.5rem;border-radius:50%;background:var(--ph-gold)}
+.ph-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.ph-btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid var(--ph-clay);transition:background .2s,color .2s}
+.ph-btn-primary{background:var(--ph-clay);color:#fff}
+.ph-btn-primary:hover{background:#a8451f;border-color:#a8451f;color:#fff}
+.ph-btn-ghost{background:transparent;color:var(--ph-clay)}
+.ph-btn-ghost:hover{background:var(--ph-clay);color:#fff}
+.ph-note{margin:1.6rem 0 0;font-size:.82rem;opacity:.7}
+.ph-note a{color:var(--ph-indigo);text-decoration:underline}
+@media (max-width:900px){.ph-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.ph-grid{gap:.6rem}.ph-btn{width:100%;text-align:center}}
+</style>
+
+<section class="ph-sec" aria-labelledby="ph-title">
+  <div class="ph-wrap">
+    <p class="ph-eyebrow">A social enterprise of Anubhav NGO</p>
+    <h2 id="ph-title">Project Hunar: handmade by women artisans</h2>
+    <p class="ph-lead">Project Hunar trains women from underserved communities in Delhi in tailoring, crochet and Madhubani art. Every product in the catalogue is made by a woman who built her livelihood from scratch. Retail, corporate gifting and custom bulk orders are welcome.</p>
+
+    <div class="ph-grid">
+      <a class="ph-card" href="https://projecthunar.in/catalogue.html?utm_source=anubhavngo.in&amp;utm_medium=referral&amp;utm_campaign=hunar_section" target="_blank" rel="noopener">
+        <img src="https://projecthunar.in/assets/img/products/madhubani/madhubani-art-on-saree.webp" alt="Madhubani painted saree by Project Hunar artisans" loading="lazy" width="600" height="750">
+        <span>Madhubani Art</span>
+      </a>
+      <a class="ph-card" href="https://projecthunar.in/catalogue.html?utm_source=anubhavngo.in&amp;utm_medium=referral&amp;utm_campaign=hunar_section" target="_blank" rel="noopener">
+        <img src="https://projecthunar.in/assets/img/products/crochet/crochet-tote-sunflower-granny-square.webp" alt="Handmade sunflower crochet tote bag" loading="lazy" width="600" height="750">
+        <span>Crochet</span>
+      </a>
+      <a class="ph-card" href="https://projecthunar.in/catalogue.html?utm_source=anubhavngo.in&amp;utm_medium=referral&amp;utm_campaign=hunar_section" target="_blank" rel="noopener">
+        <img src="https://projecthunar.in/assets/img/products/pouches/cosmetic-pouch-peach-floral.webp" alt="Quilted cosmetic pouch for corporate gifting" loading="lazy" width="600" height="750">
+        <span>Pouches &amp; Gifting</span>
+      </a>
+      <a class="ph-card" href="https://projecthunar.in/catalogue.html?utm_source=anubhavngo.in&amp;utm_medium=referral&amp;utm_campaign=hunar_section" target="_blank" rel="noopener">
+        <img src="https://projecthunar.in/assets/img/products/bags/laptop-bag-red-floral.webp" alt="Handstitched floral laptop bag" loading="lazy" width="600" height="750">
+        <span>Bags &amp; Stitching</span>
+      </a>
+    </div>
+
+    <ul class="ph-stats">
+      <li>Tailoring, crochet &amp; Madhubani</li>
+      <li>Custom bulk &amp; CSR gifting</li>
+      <li>Every order sustains a livelihood</li>
+    </ul>
+
+    <div class="ph-cta">
+      <a class="ph-btn ph-btn-primary" href="https://projecthunar.in/catalogue.html?utm_source=anubhavngo.in&amp;utm_medium=referral&amp;utm_campaign=hunar_section" target="_blank" rel="noopener">View the catalogue</a>
+      <a class="ph-btn ph-btn-ghost" href="https://projecthunar.in/enquiry.html?utm_source=anubhavngo.in&amp;utm_medium=referral&amp;utm_campaign=hunar_section" target="_blank" rel="noopener">Send an enquiry</a>
+      <a class="ph-btn ph-btn-ghost" href="https://www.anubhavngo.in">Visit anubhavngo.in</a>
+    </div>
+
+    <p class="ph-note">Project Hunar is an initiative of <a href="https://www.anubhavngo.in" >Anubhav Educational &amp; Social Welfare Society</a>. Visit <a href="https://projecthunar.in/?utm_source=anubhavngo.in&amp;utm_medium=referral" target="_blank" rel="noopener">projecthunar.in</a>.</p>
+  </div>
+</section>
+</template>
+<!-- ============================================================
+     SNIPPET END
+     ============================================================ -->
+
+<!-- ============================================================
+     FAQ SNIPPET START (self-contained: CSS + HTML + JS, all scoped to .phfaq)
+     ============================================================ -->
+<template id="faqSnippet">
+<!-- Project Hunar FAQ | paste into anubhavngo.in (WordPress: Custom HTML block) -->
+<style>
+.phfaq{--phf-ink:#1f1b16;--phf-sub:#6b6358;--phf-bg:#faf7f2;--phf-card:#fff;--phf-border:#e8e1d6;--phf-accent:#b5562f;--phf-soft:#f3e4da;
+  display:block;box-sizing:border-box;background:var(--phf-bg);color:var(--phf-ink);padding:clamp(2.5rem,6vw,4.5rem) 1.25rem;
+  font-family:inherit;font-size:16px;line-height:1.5;text-align:left;clear:both}
+.phfaq *,.phfaq *::before,.phfaq *::after{box-sizing:border-box}
+.phfaq .phfaq__inner{max-width:760px;margin:0 auto}
+.phfaq .phfaq__eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--phf-accent);font-weight:700;margin:0 0 10px;padding:0}
+.phfaq .phfaq__title{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 10px;padding:0;font-weight:700;letter-spacing:-.01em;color:var(--phf-ink);text-transform:none}
+.phfaq .phfaq__intro{color:var(--phf-sub);font-size:16px;line-height:1.6;margin:0 0 32px;padding:0;max-width:56ch}
+.phfaq .phfaq__list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.phfaq .phfaq__item{background:var(--phf-card);border:1px solid var(--phf-border);border-radius:14px;overflow:hidden;margin:0;padding:0;transition:border-color .2s,box-shadow .2s}
+.phfaq .phfaq__item[data-open="true"]{border-color:var(--phf-accent);box-shadow:0 6px 20px -10px rgba(181,86,47,.35)}
+/* strong button reset: WordPress themes style <button> heavily */
+.phfaq button.phfaq__q{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  cursor:pointer;text-align:left;padding:18px 20px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;color:var(--phf-ink);
+  text-transform:none;letter-spacing:normal}
+.phfaq button.phfaq__q:hover,.phfaq button.phfaq__q:active{background:none;color:var(--phf-ink)}
+.phfaq button.phfaq__q:focus-visible{outline:2px solid var(--phf-accent);outline-offset:-2px}
+.phfaq .phfaq__icon{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--phf-soft);color:var(--phf-accent);
+  display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;transition:transform .25s,background .2s}
+.phfaq .phfaq__item[data-open="true"] .phfaq__icon{transform:rotate(45deg);background:var(--phf-accent);color:#fff}
+.phfaq .phfaq__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.phfaq .phfaq__item[data-open="true"] .phfaq__panel{grid-template-rows:1fr}
+.phfaq .phfaq__panel-inner{overflow:hidden;min-height:0}
+.phfaq .phfaq__a{padding:0 20px 20px;margin:0;color:var(--phf-sub);font-size:15px;line-height:1.65}
+.phfaq .phfaq__a a{color:var(--phf-accent);font-weight:600;text-decoration:none}
+.phfaq .phfaq__a a:hover{text-decoration:underline}
+.phfaq .phfaq__a ol{margin:0;padding-left:20px;list-style:decimal}
+.phfaq .phfaq__a li{margin:0;padding:0}
+.phfaq .phfaq__a li+li{margin-top:6px}
+.phfaq .phfaq__cta{margin-top:36px;padding:22px 24px;border-radius:14px;background:var(--phf-ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.phfaq .phfaq__cta p{margin:0;padding:0;font-size:15px;color:#fff;opacity:.85}
+.phfaq .phfaq__cta a{background:var(--phf-accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.phfaq .phfaq__cta a:hover{background:#9c4624;color:#fff}
+.phfaq .phfaq__more{margin:22px 0 0;font-size:13px;color:var(--phf-sub)}
+.phfaq .phfaq__more a{color:var(--phf-accent);text-decoration:underline}
+@media (max-width:480px){
+  .phfaq{padding:2.5rem 1rem}
+  .phfaq button.phfaq__q{padding:16px;font-size:15px}
+  .phfaq .phfaq__a{padding:0 16px 18px}
+  .phfaq .phfaq__cta a{width:100%;text-align:center;white-space:normal}
+}
+</style>
+
+<section class="phfaq" aria-labelledby="phfaq-title">
+  <div class="phfaq__inner">
+    <p class="phfaq__eyebrow">Project Hunar</p>
+    <h2 class="phfaq__title" id="phfaq-title">Frequently Asked Questions</h2>
+    <p class="phfaq__intro">Answers to what people most often ask us on Instagram and WhatsApp before placing an order or partnering with our artisans.</p>
+    <div class="phfaq__list" data-phfaq-list></div>
+    <div class="phfaq__cta">
+      <p>Still have a question? We usually reply within a day.</p>
+      <a href="https://www.instagram.com/anubhav.ngo" target="_blank" rel="noopener">Message us on Instagram</a>
+    </div>
+    <p class="phfaq__more">More details on <a href="https://projecthunar.in/?utm_source=anubhavngo.in&amp;utm_medium=referral&amp;utm_campaign=hunar_faq" target="_blank" rel="noopener">projecthunar.in</a>.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Runs once per FAQ block, uses no globals, safe to paste more than once on a page.
+  var me = document.currentScript;
+  if (!me) return;
+  var root = me.previousElementSibling;
+  while (root && !(root.classList && root.classList.contains('phfaq'))) root = root.previousElementSibling;
+  if (!root || root.getAttribute('data-phfaq-ready')) return;
+  root.setAttribute('data-phfaq-ready', '1');
+  var list = root.querySelector('[data-phfaq-list]');
+  var uid = 'phfaq' + Math.floor(Math.random() * 1e6) + '-';
+
+  var faq = [
+    { q: "What is Project Hunar?", a: "Project Hunar is a social enterprise by Anubhav NGO that creates livelihood opportunities for women artisans, turning their skills in stitching, crochet, and Madhubani art into contemporary, market-ready products." },
+    { q: "Where are you based?", a: "We're based in Delhi (Muhammadpur, behind Bhikaji Cama Place). We work with small brands and boutiques across India." },
+    { q: "Do you offer custom design services?", a: "Yes. Share your design, reference image, or requirement, and we'll work with you on styling, fit, and fabric to bring it to life." },
+    { q: "What products and categories do you work with?", a: "Garments, pouches, textile jewelry, crochet pieces, and Madhubani-art products. If you're not sure your category fits, just ask. We're happy to take a look." },
+    { q: "Do you accept customer-supplied fabric, including recycled or upcycled materials?", a: "Yes. We offer stitching of recycled and upcycled materials, including loom remnants and old sarees you send us for recycling/upcycling into a finished product." },
+    { q: "What other products can you stitch?", a: "Uniforms (including school and hospital uniforms), bags (shopping bags, wine bags, jute bags), pillow covers, and cushion covers, in addition to garments, pouches, textile jewelry, crochet pieces, and Madhubani-art products." },
+    { q: "What is your minimum order quantity (MOQ)?", a: "Our typical MOQ is 20–25 pieces per style. Smaller trial runs can sometimes be arranged. Reach out and we'll confirm for your product." },
+    { q: "How is pricing worked out?", a: "Pricing depends on the product, fabric, and order quantity. Share your requirement with us for a detailed quote." },
+    { q: "How long does production take?", a: "Turnaround depends on the product and quantity. We'll confirm an estimated timeline as soon as we understand your order." },
+    { q: "Can I see samples before placing a bulk order?", a: "Yes, we can share sample images or physical samples for your product before you confirm a bulk order." },
+    { q: "How do I place an order or start working with you?", a: "<ol><li>Message us with your requirement (product, quantity, and any design reference)</li><li>We share pricing, MOQ, and timeline for your product</li><li>We confirm a sample</li><li>Once approved, we move to full production</li></ol>" },
+    { q: "Do you work with small brands and boutiques, or only large orders?", a: "We specialize in working with small brands and boutiques, including custom and limited-run orders." },
+    { q: "How can I get in touch?", a: "Message us on Instagram <a href=\"https://www.instagram.com/anubhav.ngo\" target=\"_blank\" rel=\"noopener\">@anubhav.ngo</a> or WhatsApp us directly. We usually respond within a day." }
+  ];
+
+  faq.forEach(function (item, i) {
+    var el = document.createElement('div');
+    el.className = 'phfaq__item';
+    el.setAttribute('data-open', 'false');
+    var qid = uid + 'q' + i, pid = uid + 'p' + i;
+    el.innerHTML =
+      '<button type="button" class="phfaq__q" id="' + qid + '" aria-expanded="false" aria-controls="' + pid + '">' +
+        '<span>' + item.q + '</span><span class="phfaq__icon" aria-hidden="true">+</span></button>' +
+      '<div class="phfaq__panel" id="' + pid + '" role="region" aria-labelledby="' + qid + '">' +
+        '<div class="phfaq__panel-inner"><div class="phfaq__a">' + item.a + '</div></div></div>';
+    list.appendChild(el);
+    el.querySelector('button').addEventListener('click', function () {
+      var open = el.getAttribute('data-open') === 'true';
+      list.querySelectorAll('.phfaq__item').forEach(function (o) {
+        o.setAttribute('data-open', 'false');
+        o.querySelector('button').setAttribute('aria-expanded', 'false');
+      });
+      el.setAttribute('data-open', String(!open));
+      this.setAttribute('aria-expanded', String(!open));
+    });
+  });
+})();
+</script>
+</template>
+<!-- FAQ SNIPPET END -->
+
+<div class="preview" id="preview"></div>
+<div class="preview" id="faqPreview"></div>
+
+<details>
+  <summary>Backlinks to add on projecthunar.in (already done in index.html footer)</summary>
+  <textarea readonly>The snippet above links to projecthunar.in (catalogue, enquiry, home) with no nofollow, so it passes link value to Project Hunar.
+
+On projecthunar.in the links back to Anubhav NGO are:
+  - Footer logo and org name -> https://www.anubhavngo.in
+  - Contact section button "Visit anubhavngo.in" -> https://www.anubhavngo.in
+  - Structured data (Organization) -> https://www.anubhavngo.in</textarea>
+</details>
+
+<script>
+  // Preview: scripts inside <template> don't run when cloned, so re-create them
+  function render(tplId, hostId) {
+    const host = document.getElementById(hostId);
+    host.appendChild(document.getElementById(tplId).content.cloneNode(true));
+    host.querySelectorAll('script').forEach(function (old) {
+      const s = document.createElement('script');
+      s.textContent = old.textContent;
+      old.replaceWith(s);
+    });
+  }
+  render('snippet', 'preview');
+  render('faqSnippet', 'faqPreview');
+
+  // Copy: take the ORIGINAL template markup (not the executed preview)
+  document.querySelectorAll('.bar button').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      const wrap = document.createElement('div');
+      wrap.appendChild(document.getElementById(btn.dataset.target).content.cloneNode(true));
+      const code = wrap.innerHTML.trim();
+      try { await navigator.clipboard.writeText(code); }
+      catch (e) {
+        const ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = btn.dataset.label, 1800);
+    });
+  });
+</script>

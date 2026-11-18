@@ -55,6 +55,7 @@
     transition:opacity .3s var(--ease);
   }
   .nav-brand:hover{opacity:.85;}
+  .nav-brand a{text-decoration:none;color:inherit;}
   .nav-brand-img{
     display:flex;align-items:center;position:relative;
   }
