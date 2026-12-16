@@ -72,6 +72,32 @@
 
   function wire(root) {
     var form = root.querySelector('.enq-form'), msg = root.querySelector('.enq-msg');
+    var C = window.HunarCart, listEl = document.createElement('section');
+    listEl.className = 'enq-list'; root.insertBefore(listEl, root.querySelector('.enq-grid'));
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function renderList() {
+      var items = C ? C.get() : [];
+      if (!items.length) {
+        listEl.innerHTML = '<h3>Your enquiry list</h3><p class="enq-list-empty">No products added yet. <a href="catalogue.html">Browse the catalogue</a> and tap <b>+ Add to list</b>, or just fill the form below.</p>';
+        return;
+      }
+      listEl.innerHTML = '<h3>Your enquiry list <small>(' + items.length + (items.length === 1 ? ' product' : ' products') + ', ' + C.total() + ' pieces)</small></h3><ul>' +
+        items.map(function (i) {
+          return '<li data-slug="' + esc(i.slug) + '"><a href="product/' + esc(i.slug) + '.html"><img src="' + esc(i.img) + '" alt="" width="64" height="80"></a>' +
+            '<div class="enq-list-name"><a href="product/' + esc(i.slug) + '.html">' + esc(i.label) + '</a><span>' + esc(i.cat) + '</span></div>' +
+            '<label class="enq-list-qty">Pieces<input type="number" inputmode="numeric" min="25" step="1" value="' + i.qty + '" aria-label="Pieces for ' + esc(i.label) + '"></label>' +
+            '<button type="button" class="enq-list-del" aria-label="Remove ' + esc(i.label) + '">&times;</button></li>';
+        }).join('') + '</ul><p class="enq-list-note">Minimum 25 pieces per product. Prices are quoted by our team after you send the enquiry.</p>';
+    }
+    listEl.addEventListener('change', function (e) {
+      var li = e.target.closest('li'); if (!li || !e.target.matches('input')) return;
+      C.setQty(li.dataset.slug, e.target.value);
+    });
+    listEl.addEventListener('click', function (e) {
+      var b = e.target.closest('.enq-list-del'); if (b) C.remove(b.closest('li').dataset.slug);
+    });
+    document.addEventListener('hunarcart', function () { renderList(); syncQty(); });
+    renderList();
     var btn = form.querySelector('.enq-send'), fileIn = form.photos, thumbs = root.querySelector('.enq-thumbs');
     function say(t, ok) { msg.textContent = t; msg.className = 'enq-msg ' + (ok ? 'ok' : 'err'); }
 
@@ -100,7 +126,7 @@
       email: function (v) { return !v.trim() || /^\S+@\S+\.\S+$/.test(v.trim()) ? '' : 'Please check your email address.'; },
       quote_for: function (v) { return v ? '' : 'Please tell us what you need a quote for.'; },
       quantity: function (v) {
-        if (form.quote_for.value === 'Sample cost') return '';
+        if (form.quote_for.value === 'Sample cost' || (C && C.count())) return '';
         var t = String(v).trim();
         if (!t) return 'Please enter how many pieces you need.';
         if (!/^\d+$/.test(t)) return 'Enter a whole number, for example 50.';
@@ -140,9 +166,9 @@
     });
     var qtyRow = form.querySelector('.enq-qty');
     function syncQty() {
-      var sampleOnly = form.quote_for.value === 'Sample cost';
-      qtyRow.hidden = sampleOnly; form.quantity.required = !sampleOnly;
-      if (sampleOnly) { errEls.quantity.textContent = ''; form.quantity.removeAttribute('aria-invalid'); }
+      var sampleOnly = form.quote_for.value === 'Sample cost', hide = sampleOnly || !!(C && C.count());
+      qtyRow.hidden = hide; form.quantity.required = !hide;
+      if (hide) { errEls.quantity.textContent = ''; form.quantity.removeAttribute('aria-invalid'); }
     }
     form.quote_for.addEventListener('change', syncQty); syncQty();
     form.mobile.addEventListener('input', function () {
@@ -165,10 +191,10 @@
     }
     function review() {
       var v = function (n) { return String(form.elements[n].value || '').trim(); };
-      var rows = [['Name', v('name')], ['Mobile', v('mobile')], ['Email', v('email')],
+      var rows = [['Products', C && C.count() ? C.get().map(function (i) { return i.label + ' (' + i.qty + ')'; }).join(', ') : ''], ['Name', v('name')], ['Mobile', v('mobile')], ['Email', v('email')],
         ['Deliver to', [v('address1'), v('address2'), v('city'), (v('state') + ' ' + v('pincode')).trim()].filter(Boolean).join(', ')],
         ['Fabric', v('fabric_source') + (v('fabric_material') ? ' (' + v('fabric_material') + ')' : '')],
-        ['Quote for', v('quote_for') + (form.quote_for.value !== 'Sample cost' && v('quantity') ? ', ' + v('quantity') + ' pieces' : '')], ['Timeline', v('timeline')]];
+        ['Quote for', v('quote_for') + (form.quote_for.value !== 'Sample cost' ? (C && C.count() ? ', ' + C.total() + ' pieces in total' : v('quantity') ? ', ' + v('quantity') + ' pieces' : '') : '')], ['Timeline', v('timeline')]];
       var dl = form.querySelector('.enq-review'); dl.innerHTML = '';
       rows.forEach(function (r) { if (!r[1]) return; var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
     }
@@ -208,13 +234,14 @@
         address1: String(d.get('address1')).trim(), address2: String(d.get('address2') || '').trim(), state: d.get('state'), pincode: String(d.get('pincode')).trim(), mobile: mobile, email: email,
         fabric_source: d.get('fabric_source'), fabric_material: String(d.get('fabric_material') || '').trim(),
         quote_for: d.get('quote_for'), measurements: String(d.get('measurements') || '').trim(),
-        quantity: d.get('quote_for') === 'Sample cost' ? '' : parseInt(d.get('quantity'), 10), timeline: d.get('timeline'), page: location.href, time: new Date().toISOString(), files: []
+        quantity: d.get('quote_for') === 'Sample cost' ? '' : (C && C.count() ? C.total() : parseInt(d.get('quantity'), 10)),
+        products: C && C.count() ? C.summary() : '', timeline: d.get('timeline'), page: location.href, time: new Date().toISOString(), files: []
       };
 
       if (!ENDPOINT) {
         var text = 'Hello Project Hunar, I would like a bulk order enquiry.\nName: ' + data.name + '\nAddress: ' + [data.address1, data.address2, data.city, data.state, data.pincode].filter(Boolean).join(', ') +
           '\nMobile: ' + data.mobile + (email ? '\nEmail: ' + email : '') + '\nFabric: ' + data.fabric_source +
-          (data.fabric_material ? ' (' + data.fabric_material + ')' : '') + (data.measurements ? '\nMeasurements: ' + data.measurements : '') + '\nQuote for: ' + data.quote_for + (data.quantity ? '\nPieces: ' + data.quantity : '') + '\nTimeline: ' + data.timeline + (link ? '\nPhotos: ' + link : '');
+          (data.fabric_material ? ' (' + data.fabric_material + ')' : '') + (data.measurements ? '\nMeasurements: ' + data.measurements : '') + (data.products ? '\nProducts: ' + data.products.split(' | ').join(', ') : '') + '\nQuote for: ' + data.quote_for + (data.quantity ? '\nPieces: ' + data.quantity : '') + '\nTimeline: ' + data.timeline + (link ? '\nPhotos: ' + link : '');
         window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
         say('Thank you! Please send the WhatsApp message that just opened. You can share your photos there.', true);
         return;
@@ -225,7 +252,7 @@
         data.files = files;
         return fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(data) });
       }).then(function () {
-        form.reset(); thumbs.innerHTML = '';
+        form.reset(); thumbs.innerHTML = ''; if (C) C.clear();
         Object.keys(errEls).forEach(function (n) { errEls[n].textContent = ''; form.elements[n].removeAttribute('aria-invalid'); form.elements[n].classList.remove('is-valid'); });
         show(0); say('', true);
         root.querySelector('.enq-grid').hidden = true;
@@ -249,6 +276,15 @@
       fab.href = 'enquiry.html'; fab.className = 'enq-fab';
       fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Enquiry</span>';
       document.body.appendChild(fab);
+      var fabLabel = fab.querySelector('span');
+      function fabSync() { var n = window.HunarCart ? window.HunarCart.count() : 0; fabLabel.textContent = n ? 'Enquiry list (' + n + ')' : 'Enquiry'; }
+      document.addEventListener('hunarcart', fabSync); window.addEventListener('storage', fabSync); fabSync();
+
+      var ngo = document.createElement('a');
+      ngo.href = 'https://www.anubhavngo.in'; ngo.target = '_blank'; ngo.rel = 'noopener';
+      ngo.className = 'enq-fab enq-fab-ngo'; ngo.setAttribute('aria-label', 'Visit anubhavngo.in');
+      ngo.innerHTML = '<img src="https://anubhavngo.in/wp-content/uploads/2025/07/Group-5-scaled.png" alt="Anubhav NGO"><span>Visit us on anubhavngo.in</span>';
+      document.body.appendChild(ngo);
     }
   });
 })();

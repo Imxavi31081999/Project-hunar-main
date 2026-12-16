@@ -19,6 +19,7 @@
   <span>
     <button id="copyBtn" type="button" data-label="Copy section code" data-target="snippet">Copy section code</button>
     <button id="copyFaqBtn" type="button" data-label="Copy FAQ code" data-target="faqSnippet">Copy FAQ code</button>
+    <button id="copyFabBtn" type="button" data-label="Copy floating button" data-target="fabSnippet">Copy floating button</button>
   </span>
 </div>
 
@@ -217,8 +218,41 @@
 </template>
 <!-- FAQ SNIPPET END -->
 
+<!-- ============================================================
+     FLOATING BUTTON SNIPPET (CSS + HTML only, no JS, scoped to .phfab)
+     ============================================================ -->
+<template id="fabSnippet">
+<!-- Project Hunar floating button | paste into anubhavngo.in (WordPress: Custom HTML block, or Appearance > Customize > Additional HTML / footer) -->
+<style>
+.phfab{position:fixed;left:18px;bottom:18px;z-index:99990;display:inline-flex;align-items:center;gap:.6rem;
+  padding:.7rem 1.1rem .7rem .8rem;border-radius:999px;background:#c1552a;color:#fff;text-decoration:none;
+  font-family:inherit;font-size:14px;font-weight:700;line-height:1;letter-spacing:.01em;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s,background .2s}
+.phfab:hover,.phfab:focus-visible{background:#a8451f;color:#fff;transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.3);text-decoration:none}
+.phfab:focus-visible{outline:3px solid #c79a3c;outline-offset:2px}
+.phfab *{box-sizing:border-box}
+.phfab__ico{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#fff;color:#c1552a;display:flex;align-items:center;justify-content:center}
+.phfab__ico svg{width:17px;height:17px;display:block;fill:currentColor}
+.phfab__txt{white-space:nowrap}
+.phfab::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #c1552a;opacity:0;animation:phfab-pulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes phfab-pulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@media (max-width:600px){
+  .phfab{left:12px;bottom:12px;padding:.65rem;gap:0}
+  .phfab__txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.phfab::after{animation:none}.phfab{transition:none}}
+@media print{.phfab{display:none}}
+</style>
+<a class="phfab" href="https://projecthunar.in/catalogue.html?utm_source=anubhavngo.in&amp;utm_medium=referral&amp;utm_campaign=hunar_float" target="_blank" rel="noopener" aria-label="Shop Project Hunar handmade products">
+  <span class="phfab__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h3.6C14.6 6.1 16 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg></span>
+  <span class="phfab__txt">Shop Project Hunar</span>
+</a>
+</template>
+<!-- FLOATING BUTTON SNIPPET END -->
+
 <div class="preview" id="preview"></div>
 <div class="preview" id="faqPreview"></div>
+<div id="fabPreview"></div>
 
 <details>
   <summary>Backlinks to add on projecthunar.in (already done in index.html footer)</summary>
@@ -243,6 +277,7 @@ On projecthunar.in the links back to Anubhav NGO are:
   }
   render('snippet', 'preview');
   render('faqSnippet', 'faqPreview');
+  render('fabSnippet', 'fabPreview');
 
   // Copy: take the ORIGINAL template markup (not the executed preview)
   document.querySelectorAll('.bar button').forEach(function (btn) {

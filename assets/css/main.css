@@ -1035,6 +1035,54 @@
     .shop .cat-grid{grid-template-columns:repeat(2,1fr);gap:.8rem;}
   }
   .shop-more .btn[hidden]{display:none;}
+  /* mobile overflow fix: let grid children shrink, clip stray horizontal scroll */
+  html{overflow-x:clip;max-width:100%;}
+  .shop>*{min-width:0;}
+  .shop-toolbar{flex-wrap:wrap;}
+  .cat-card,.cat-card-body{min-width:0;}
+  .cat-card-title,.cat-card h4,.cat-card-meta{overflow-wrap:anywhere;}
+  .latest-grid{max-width:100%;overscroll-behavior-x:contain;}
+  @media (max-width:900px){
+    .shop{grid-template-columns:minmax(0,1fr);}
+    .shop .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    #catalogue .wrap{width:auto;margin-left:1rem;margin-right:1rem;max-width:none;}
+  }
+  /* enquiry page on mobile: compact "What we take care of" on top, more room for the form */
+  @media (max-width:760px){
+    .enq-page section.light{padding-top:6rem !important;padding-bottom:2.5rem;}
+    .enq-page .catalogue-head{margin-bottom:1.2rem !important;}
+    .enq-page .catalogue-head h1{font-size:1.55rem;}
+    .enq-page .catalogue-head p{font-size:.88rem;}
+    .enq-page .enq-card{padding:1rem .9rem 1.3rem;border-radius:1.1rem;}
+    /* the desktop 2-column rule (.enq-page .enq-grid) was beating the mobile one: stack info above the form */
+    .enq-page .enq-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(1.5rem,4vw,3.5rem);}
+    .enq-page .enq-row{grid-template-columns:minmax(0,1fr);}
+    .enq-info{background:#fff;border:1px solid var(--line-light);border-radius:.8rem;padding:.7rem .7rem .8rem;}
+    .enq-info h3{margin:0 0 .5rem;font-size:.64rem;}
+    .enq-info ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+    .enq-info li{padding:.1rem .5rem;font-size:.7rem;line-height:1.35;border-bottom:0;border-left:2px solid var(--clay);}
+    .enq-info li strong{display:block;font-size:.74rem;margin-bottom:.15rem;}
+    .enq-page .enq-form{gap:1rem;}
+    .enq-form input,.enq-form select,.enq-form textarea{padding:.85rem .9rem;}
+    .enq-step{gap:1rem;}
+  }
+  /* floating "Visit anubhavngo.in" button above the Enquiry button */
+  .enq-fab:not(.enq-fab-ngo){bottom:calc(max(4rem,env(safe-area-inset-bottom,0px)) + 3.7rem);}
+  .enq-fab-ngo{background:#fff;color:var(--ink);box-shadow:0 10px 30px -10px rgba(11,10,8,.45);border:1px solid var(--line-light);padding:.55rem 1.1rem;}
+  .enq-fab-ngo:hover{background:#fff;color:var(--clay);}
+  .enq-fab-ngo img{height:24px;width:auto;max-width:none;}
+  @media (max-width:760px){
+    .enq-fab-ngo{padding:.5rem .8rem;}
+    .enq-fab-ngo span{display:none;}
+    .shop .cat-card-title,.shop .cat-card h4{font-size:.8rem;line-height:1.3;}
+    .shop .cat-card-cat{font-size:.58rem;letter-spacing:.14em;}
+    .shop .cat-card-body{padding:.6rem .65rem .8rem;}
+  }
+  @media (max-width:380px){
+    .shop .cat-grid{gap:.6rem;}
+    .shop .cat-card-title{font-size:.76rem;}
+    .cat-enquire{padding:.55rem .6rem;font-size:.74rem;}
+  }
   /* latest arrivals */
   .cat-badge{position:absolute;top:.7rem;left:.7rem;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .6rem;border-radius:999px;background:rgba(11,10,8,.78);color:var(--cream);}
   .cat-badge.new{background:var(--clay);color:#fff;}
@@ -1173,3 +1221,58 @@
     .nav-pill a{padding:.8rem 1.1rem;font-size:.82rem;letter-spacing:.14em;border-radius:100px;}
     .nav-toggle{display:inline-flex;}
   }
+
+/* ---------- Product pages ---------- */
+.cat-card{position:relative;}
+.cat-card-title a{color:inherit;text-decoration:none;}
+.cat-card-title a::after{content:"";position:absolute;inset:0;z-index:1;}
+.cat-card .cat-enquire{position:relative;z-index:2;}
+.pdp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start;margin-top:.5rem;}
+.pdp-main{position:relative;aspect-ratio:4/5;border-radius:1rem;overflow:hidden;background:var(--paper-dim);border:1px solid var(--line-light);}
+.pdp-main img{width:100%;height:100%;object-fit:contain;display:block;}
+.pdp-main .cat-badge{position:absolute;top:.8rem;left:.8rem;}
+.pdp-arrow{position:absolute;top:50%;transform:translateY(-50%);width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+.pdp-arrow.prev{left:.7rem;}.pdp-arrow.next{right:.7rem;}
+.pdp-thumbs{display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap;}
+.pdp-thumb{width:4.6rem;aspect-ratio:4/5;padding:0;border:2px solid transparent;border-radius:.6rem;overflow:hidden;background:var(--paper-dim);cursor:pointer;opacity:.7;transition:opacity .3s,border-color .3s;}
+.pdp-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.pdp-thumb:hover,.pdp-thumb.active{opacity:1;}
+.pdp-thumb.active{border-color:var(--clay);}
+.pdp-info{display:flex;flex-direction:column;gap:1rem;}
+.pdp-title{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:500;line-height:1.15;margin:0;}
+.pdp-points{margin:0;padding-left:1.1rem;display:grid;gap:.4rem;opacity:.8;}
+.pdp-back{font-size:.85rem;opacity:.65;text-decoration:none;color:inherit;margin-top:.4rem;}
+.pdp-back:hover{opacity:1;}
+.pdp-related{margin-top:clamp(2.5rem,6vw,4.5rem);}
+.pdp-related-title{font-size:1.3rem;font-weight:500;margin:0 0 1.2rem;}
+@media(max-width:820px){.pdp{grid-template-columns:1fr;}}
+
+/* ---------- Enquiry list (cart for enquiries) ---------- */
+.cat-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.3rem;position:relative;z-index:2;}
+.cat-add{font:inherit;font-size:.74rem;font-weight:700;letter-spacing:.04em;padding:.45rem .8rem;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s;}
+.cat-add:hover{background:var(--ink);color:var(--cream);}
+.cat-add.added{background:var(--clay);border-color:var(--clay);color:#fff;}
+.cat-actions .cat-enquire{font-size:.74rem;}
+.cart-toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,140%);z-index:200;display:flex;gap:1rem;align-items:center;background:var(--ink);color:var(--cream);padding:.8rem 1.2rem;border-radius:999px;font-size:.85rem;box-shadow:0 14px 40px -12px rgba(0,0,0,.5);transition:transform .4s var(--ease);max-width:92vw;}
+.cart-toast.show{transform:translate(-50%,0);}
+.cart-toast a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap;}
+.pdp-buy{display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;}
+.pdp-qty{display:grid;gap:.3rem;font-size:.8rem;font-weight:600;}
+.pdp-qty input{width:7rem;padding:.7rem .8rem;border:1.5px solid var(--line-light);border-radius:.6rem;font:inherit;background:#fff;}
+.pdp-note{font-size:.8rem;opacity:.65;margin:0;max-width:52ch;}
+.enq-list{background:#fff;border:1px solid var(--line-light);border-radius:1rem;padding:1rem 1.2rem;margin-bottom:1.5rem;}
+.enq-list h3{margin:0 0 .8rem;font-size:1rem;font-weight:600;}
+.enq-list h3 small{font-weight:400;opacity:.6;}
+.enq-list ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;}
+.enq-list li{display:flex;align-items:center;gap:.9rem;padding:.5rem 0;border-top:1px solid var(--line-light);}
+.enq-list li:first-child{border-top:0;}
+.enq-list li img{width:3.2rem;height:4rem;object-fit:cover;border-radius:.5rem;display:block;}
+.enq-list-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem;}
+.enq-list-name a{color:inherit;text-decoration:none;font-weight:600;font-size:.92rem;}
+.enq-list-name span{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--clay);font-weight:700;}
+.enq-list-qty{display:grid;gap:.2rem;font-size:.7rem;font-weight:600;}
+.enq-list-qty input{width:5.2rem;padding:.5rem .6rem;border:1.5px solid var(--line-light);border-radius:.5rem;font:inherit;}
+.enq-list-del{border:0;background:none;font-size:1.5rem;line-height:1;cursor:pointer;opacity:.5;padding:.2rem .5rem;}
+.enq-list-del:hover{opacity:1;color:var(--clay);}
+.enq-list-note,.enq-list-empty{font-size:.8rem;opacity:.65;margin:.8rem 0 0;}
+.enq-list-empty{margin:0;}

@@ -3,6 +3,8 @@
    the product wall, the lightbox and the catalogue page.
    Mark a product as a latest arrival with  isNew: true  (shown first, with a
    "New" badge, in the Latest Arrivals filter and on the home page).
+   Optional  images: ["extra1.webp", ...]  adds more photos to the product page
+   (the first image is src). Every product gets its own page in /product/.
    After editing, run:  python tools/build_seo.py
    (regenerates the static catalogue HTML, structured data and sitemap)
    ============================================================ */
@@ -53,7 +55,12 @@ const handmadeItems = [
   { src: "assets/img/products/pouches/cosmetic-pouch-peach-ocean-green-grid.webp", label: "Cosmetic Pouch — Peach Ocean Green Grid", cat: "Pouches" },
   { src: "assets/img/products/pouches/cosmetic-pouch-peach-ocean-green-grid-2.webp", label: "Cosmetic Pouch — Peach Ocean Green Grid", cat: "Pouches" },
   { src: "assets/img/products/pouches/cosmetic-pouch-peach-orange-grid.webp", label: "Cosmetic Pouch — Peach Orange Grid", cat: "Pouches" },
-  { src: "assets/img/products/pouches/cosmetic-pouch-pink-floral.webp", label: "Cosmetic Pouch — Pink Floral", cat: "Pouches" }
+  { src: "assets/img/products/pouches/cosmetic-pouch-pink-floral.webp", label: "Cosmetic Pouch — Pink Floral", cat: "Pouches" },
+  { src: "assets/img/products/garments/blouse-patola-elephant-print.webp", label: "Blouse — Patola Elephant Print", cat: "Garments", images: ["assets/img/products/garments/blouse-patola-elephant-print-2.webp", "assets/img/products/garments/blouse-patola-elephant-print-3.webp", "assets/img/products/garments/blouse-patola-elephant-print-4.webp"], isNew: true },
+  { src: "assets/img/products/garments/jacket-teal-zip.webp", label: "Jacket — Teal Zip-Front", cat: "Garments", images: ["assets/img/products/garments/jacket-teal-zip-2.webp", "assets/img/products/garments/jacket-teal-zip-3.webp"], isNew: true },
+  { src: "assets/img/products/garments/block-print-shirt-indigo-leaf.webp", label: "Block Print Shirt — Indigo Leaf", cat: "Garments", images: ["assets/img/products/garments/block-print-shirt-indigo-leaf-2.webp", "assets/img/products/garments/block-print-shirt-indigo-leaf-3.webp", "assets/img/products/garments/block-print-shirt-indigo-leaf-4.webp", "assets/img/products/garments/block-print-shirt-indigo-leaf-5.webp"], isNew: true },
+  { src: "assets/img/products/garments/kids-shirt-bear-print.webp", label: "Kids Shirt — Bear Print", cat: "Garments", images: ["assets/img/products/garments/kids-shirt-bear-print-2.webp"], isNew: true },
+  { src: "assets/img/products/garments/kids-shorts-bear-print.webp", label: "Kids Shorts — Bear Print", cat: "Garments", isNew: true }
 ];
 
 // Combined product list for the product wall + lightbox
