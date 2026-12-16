@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Hunar – FAQ</title>
+<style>
+  :root{
+    --ph-ink:#1f1b16;
+    --ph-sub:#6b6358;
+    --ph-bg:#faf7f2;
+    --ph-card:#ffffff;
+    --ph-border:#e8e1d6;
+    --ph-accent:#b5562f;
+    --ph-accent-soft:#f3e4da;
+    --ph-radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ph-bg);
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color:var(--ph-ink);
+  }
+  .ph-faq{
+    max-width:760px;
+    margin:0 auto;
+    padding:56px 20px 80px;
+  }
+  .ph-faq__eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:12px;
+    color:var(--ph-accent);
+    font-weight:700;
+    margin:0 0 10px;
+  }
+  .ph-faq__title{
+    font-size:clamp(28px,4vw,38px);
+    margin:0 0 10px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .ph-faq__intro{
+    color:var(--ph-sub);
+    font-size:16px;
+    line-height:1.6;
+    margin:0 0 36px;
+    max-width:56ch;
+  }
+  .ph-faq__list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .ph-faq__item{
+    background:var(--ph-card);
+    border:1px solid var(--ph-border);
+    border-radius:var(--ph-radius);
+    overflow:hidden;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .ph-faq__item[data-open="true"]{
+    border-color:var(--ph-accent);
+    box-shadow:0 6px 20px -10px rgba(181,86,47,.35);
+  }
+  .ph-faq__question{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    text-align:left;
+    padding:18px 20px;
+    font-size:16px;
+    font-weight:600;
+    color:var(--ph-ink);
+    font-family:inherit;
+  }
+  .ph-faq__question:focus-visible{
+    outline:2px solid var(--ph-accent);
+    outline-offset:-2px;
+  }
+  .ph-faq__icon{
+    flex:0 0 auto;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:var(--ph-accent-soft);
+    color:var(--ph-accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    line-height:1;
+    transition:transform .25s ease, background .2s ease;
+  }
+  .ph-faq__item[data-open="true"] .ph-faq__icon{
+    transform:rotate(45deg);
+    background:var(--ph-accent);
+    color:#fff;
+  }
+  .ph-faq__panel{
+    display:grid;
+    grid-template-rows:0fr;
+    transition:grid-template-rows .28s ease;
+  }
+  .ph-faq__item[data-open="true"] .ph-faq__panel{
+    grid-template-rows:1fr;
+  }
+  .ph-faq__panel-inner{
+    overflow:hidden;
+  }
+  .ph-faq__answer{
+    padding:0 20px 20px;
+    margin:0;
+    color:var(--ph-sub);
+    font-size:15px;
+    line-height:1.65;
+  }
+  .ph-faq__answer a{
+    color:var(--ph-accent);
+    font-weight:600;
+    text-decoration:none;
+  }
+  .ph-faq__answer a:hover{
+    text-decoration:underline;
+  }
+  .ph-faq__answer ol{
+    margin:0;
+    padding-left:20px;
+  }
+  .ph-faq__answer li + li{
+    margin-top:6px;
+  }
+  .ph-faq__cta{
+    margin-top:40px;
+    padding:22px 24px;
+    border-radius:var(--ph-radius);
+    background:var(--ph-ink);
+    color:#fff;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .ph-faq__cta p{
+    margin:0;
+    font-size:15px;
+    opacity:.85;
+  }
+  .ph-faq__cta a{
+    background:var(--ph-accent);
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:14px;
+    padding:10px 18px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+
+  @media (max-width:480px){
+    .ph-faq{padding:40px 16px 60px;}
+    .ph-faq__question{padding:16px;font-size:15px;}
+    .ph-faq__answer{padding:0 16px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="ph-faq" aria-labelledby="ph-faq-title">
+  <p class="ph-faq__eyebrow">Project Hunar</p>
+  <h1 class="ph-faq__title" id="ph-faq-title">Frequently Asked Questions</h1>
+  <p class="ph-faq__intro">
+    Answers to what people most often ask us on Instagram and WhatsApp before placing an order or
+    partnering with our artisans.
+  </p>
+
+  <div class="ph-faq__list" id="ph-faq-list">
+    <!-- Items are rendered by JS from the data array below -->
+  </div>
+
+  <div class="ph-faq__cta">
+    <p>Still have a question? We usually reply within a day.</p>
+    <a href="https://www.instagram.com/anubhav.ngo" target="_blank" rel="noopener">Message us on Instagram</a>
+  </div>
+</section>
+
+<script>
+(function(){
+  var faqData = [
+    {
+      q: "What is Project Hunar?",
+      a: "Project Hunar is a social enterprise by Anubhav NGO that creates livelihood opportunities for women artisans, turning their skills in stitching, crochet, and Madhubani art into contemporary, market-ready products."
+    },
+    {
+      q: "Where are you based?",
+      a: "We're based in Delhi (Muhammadpur, behind Bhikaji Cama Place). We work with small brands and boutiques across India."
+    },
+    {
+      q: "Do you offer custom design services?",
+      a: "Yes. Share your design, reference image, or requirement, and we'll work with you on styling, fit, and fabric to bring it to life."
+    },
+    {
+      q: "What products and categories do you work with?",
+      a: "Garments, pouches, textile jewelry, crochet pieces, and Madhubani-art products. If you're not sure your category fits, just ask — we're happy to take a look."
+    },
+    {
+      q: "Do you accept customer-supplied fabric, including recycled or upcycled materials?",
+      a: "Yes — we offer stitching of recycled and upcycled materials, including loom remnants and old sarees you send us for recycling/upcycling into a finished product."
+    },
+    {
+      q: "What other products can you stitch?",
+      a: "Uniforms (including school and hospital uniforms), bags (shopping bags, wine bags, jute bags), pillow covers, and cushion covers — in addition to garments, pouches, textile jewelry, crochet pieces, and Madhubani-art products."
+    },
+    {
+      q: "What is your minimum order quantity (MOQ)?",
+      a: "Our typical MOQ is 20–25 pieces per style. Smaller trial runs can sometimes be arranged — reach out and we'll confirm for your product."
+    },
+    {
+      q: "How is pricing worked out?",
+      a: "Pricing depends on the product, fabric, and order quantity. Share your requirement with us for a detailed quote."
+    },
+    {
+      q: "How long does production take?",
+      a: "Turnaround depends on the product and quantity. We'll confirm an estimated timeline as soon as we understand your order."
+    },
+    {
+      q: "Can I see samples before placing a bulk order?",
+      a: "Yes, we can share sample images or physical samples for your product before you confirm a bulk order."
+    },
+    {
+      q: "How do I place an order or start working with you?",
+      a: "<ol><li>Message us with your requirement (product, quantity, and any design reference)</li><li>We share pricing, MOQ, and timeline for your product</li><li>We confirm a sample</li><li>Once approved, we move to full production</li></ol>"
+    },
+    {
+      q: "Do you work with small brands and boutiques, or only large orders?",
+      a: "We specialize in working with small brands and boutiques, including custom and limited-run orders."
+    },
+    {
+      q: "How can I get in touch?",
+      a: "Message us on Instagram <a href=\"https://www.instagram.com/anubhav.ngo\" target=\"_blank\" rel=\"noopener\">@anubhav.ngo</a> or WhatsApp us directly — we usually respond within a day."
+    }
+  ];
+
+  var list = document.getElementById('ph-faq-list');
+
+  faqData.forEach(function(item, index){
+    var itemEl = document.createElement('div');
+    itemEl.className = 'ph-faq__item';
+    itemEl.setAttribute('data-open', 'false');
+
+    var questionId = 'ph-faq-q-' + index;
+    var panelId = 'ph-faq-p-' + index;
+
+    itemEl.innerHTML =
+      '<button class="ph-faq__question" id="' + questionId + '" aria-expanded="false" aria-controls="' + panelId + '">' +
+        '<span>' + item.q + '</span>' +
+        '<span class="ph-faq__icon" aria-hidden="true">+</span>' +
+      '</button>' +
+      '<div class="ph-faq__panel" id="' + panelId + '" role="region" aria-labelledby="' + questionId + '">' +
+        '<div class="ph-faq__panel-inner">' +
+          '<div class="ph-faq__answer">' + item.a + '</div>' +
+        '</div>' +
+      '</div>';
+
+    list.appendChild(itemEl);
+
+    var button = itemEl.querySelector('.ph-faq__question');
+    button.addEventListener('click', function(){
+      var isOpen = itemEl.getAttribute('data-open') === 'true';
+
+      // Close all other items (accordion behavior). Remove this loop to allow multiple open at once.
+      list.querySelectorAll('.ph-faq__item').forEach(function(other){
+        if (other !== itemEl) {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.ph-faq__question').setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      itemEl.setAttribute('data-open', String(!isOpen));
+      button.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
