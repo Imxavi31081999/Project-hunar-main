@@ -174,32 +174,32 @@ function buildChips(paths) {
 }
 
 const chipSet1 = [
-  "Images/elements/thread-spool.png",
+  "Images/impressive-vintage-conductive-thread-spool-isolated-premium-free-png.webp",
   "assets/img/products/madhubani/madhubani-art-on-saree.webp",
-  "Images/elements/needle-thread.png",
+  "Images/needle.png",
   "assets/img/products/madhubani/madhubani-art-on-table-lamp.webp",
   "assets/img/products/madhubani/madhubani-art-on-wall-board.webp",
   "assets/img/products/madhubani/madhubani-art-on-pen-stand.webp",
-  "Images/Moubani painting/Hand creafted/elephant.jpeg"
+  "Images/Hand creafted/elephant.jpeg"
 ];
 const chipSet2 = [
-  "Images/Hand creafted /Crochet Sunflower in a pot.png",
-  "Images/elements/needle-thread.png",
-  "Images/Hand creafted /Quilted Peach Floral tote Bag.png",
-  "Images/Hand creafted /Bright Orange hooded puffer jacket.png",
-  "Images/elements/thread-spool.png",
-  "Images/Hand creafted /Crochet Purple Tulip in a Pot.png",
-  "Images/Moubani painting/Hand creafted/elephant.jpeg"
+  "Images/Hand creafted/Crochet Sunflower in a pot.png",
+  "Images/needle.png",
+  "Images/Hand creafted/Quilted Peach Floral tote Bag.png",
+  "Images/Hand creafted/Bright Orange hooded puffer jacket.png",
+  "Images/impressive-vintage-conductive-thread-spool-isolated-premium-free-png.webp",
+  "Images/Hand creafted/Crochet Purple Tulip in a Pot.png",
+  "Images/Hand creafted/elephant.jpeg"
 ];
 const chipSet3 = [
   "assets/img/products/madhubani/madhubani-art-on-saree-variant.webp",
-  "Images/Hand creafted /Quilted sage green floral cosmetic pouch.png",
-  "Images/elements/thread-spool.png",
-   "Images/Moubani painting/Hand creafted/elephant.jpeg",
+  "Images/Hand creafted/Quilted sage green floral cosmetic pouch.png",
+  "Images/impressive-vintage-conductive-thread-spool-isolated-premium-free-png.webp",
+   "Images/Hand creafted/elephant.jpeg",
   "assets/img/products/madhubani/madhubani-art-on-mobile-cover.webp",
-  "Images/Hand creafted /Crochet Sunflower in a pot.png",
-  "Images/Hand creafted /sage green floral bolster cushion.png",
-  "Images/elements/needle-thread.png"
+  "Images/Hand creafted/Crochet Sunflower in a pot.png",
+  "Images/Hand creafted/sage green floral bolster cushion.png",
+  "Images/needle.png"
 ];
 
 const chipTrack1 = document.getElementById('chipTrack1');
@@ -218,7 +218,7 @@ function buildSlides(items, collection) {
           <div class="peek-foot">
             <div>
               <h4>${it.label}</h4>
-              <span class="peek-tag">Made to order</span>
+              <span class="peek-tag">${it.cat || 'Made to order'}</span>
             </div>
             <span class="peek-arrow">→</span>
           </div>

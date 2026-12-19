@@ -1036,7 +1036,7 @@
   }
   .shop-more .btn[hidden]{display:none;}
   /* mobile overflow fix: let grid children shrink, clip stray horizontal scroll */
-  html{overflow-x:clip;max-width:100%;}
+  html{max-width:100%;} /* NOTE: do not set overflow-x:clip on html - it breaks the sticky video stage; body{overflow-x:hidden} already clips */
   .shop>*{min-width:0;}
   .shop-toolbar{flex-wrap:wrap;}
   .cat-card,.cat-card-body{min-width:0;}

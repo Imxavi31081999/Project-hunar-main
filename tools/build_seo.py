@@ -98,7 +98,8 @@ PAGE_TMPL = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=20261119f">
+<link rel="stylesheet" href="assets/css/main.css?v=20261222">
+<link rel="stylesheet" href="assets/css/refresh.css?v=20261236">
 </head>
 <body>
 
@@ -127,8 +128,8 @@ PAGE_TMPL = """<!DOCTYPE html>
           %(addbtn)s
         </div>
         <div class="cta-row">
-          <a class="btn" href="enquiry.html">View enquiry list</a>
-          <a class="btn" href="%(wa)s" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          <a class="btn btn-ghost" href="enquiry.html">View enquiry list</a>
+          <a class="btn btn-ghost" href="%(wa)s" target="_blank" rel="noopener">Enquire on WhatsApp</a>
         </div>
         <p class="pdp-note">No online payment. Add products to your enquiry list and send it once. Our team calls you with the bulk price, sample cost and measurements.</p>
         <a class="pdp-back" href="catalogue.html#%(catslug)s">&larr; Back to %(cat)s</a>
