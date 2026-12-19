@@ -99,7 +99,7 @@ PAGE_TMPL = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css?v=20261222">
-<link rel="stylesheet" href="assets/css/refresh.css?v=20261236">
+<link rel="stylesheet" href="assets/css/refresh.css?v=20261237">
 </head>
 <body>
 

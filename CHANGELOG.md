@@ -4,8 +4,8 @@
 
 ### Home page
 - "Hunar" heading rebuilt as patchwork fabric letters with running stitches that sew in.
-- Two clear actions in the hero (Shop the catalogue, Get a bulk quote) and a four-figure strip.
-- "Shop by category" redesigned: dark section, curved category cards, soft streaks of light, 90% width.
+- Two clear actions in the hero (View the catalogue, Get a bulk quote) and a four-figure strip.
+- "Catalogue by category" (was "Shop by category") redesigned: dark section, curved category cards, soft streaks of light, 90% width.
 - New "Style inspiration" section with two reels and six pictures (marked as AI-generated visuals).
 - "Handmade Collection" rewritten to match the 32 products, with category links and the artisans' video alongside.
 - "What is Project Hunar" video with a sound button.
@@ -21,6 +21,7 @@
 - Spelling fixes: "jewellery", "specialise", "Elephant Toy", "Mohammad Pur".
 
 ### Buttons, breadcrumbs and text
+- "Shop" reworded to "Catalogue" in the menu, headings and buttons.
 - One button style and size scale across all pages, in sentence case.
 - Clearer one-line breadcrumbs.
 - Headings and body text scale with the screen size.

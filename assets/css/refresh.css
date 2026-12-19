@@ -317,3 +317,10 @@ p.body-text{font-size:clamp(.98rem,.93rem + .2vw,1.08rem);line-height:1.7;text-w
 
 /* light pages (no dark hero): solid nav so the logo and links stay readable */
 body:not(:has(#hero)) .nav,body:not(:has(#hero)) .nav.scrolled{background:rgba(11,10,8,.93);}
+
+/* laptop widths: tighter menu so "Catalogue" clears the logo */
+@media(min-width:1181px) and (max-width:1340px){
+  .nav{padding-left:1.5rem;padding-right:1.5rem;}
+  .nav-pill{gap:.1rem;}
+  .nav-pill a,.nav-pill a.nav-shop{padding-left:.65rem;padding-right:.65rem;letter-spacing:.07em;}
+}
